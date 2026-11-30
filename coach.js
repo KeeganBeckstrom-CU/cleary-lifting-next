@@ -52,7 +52,7 @@ function cPlayers() { const T = findToday(), wkN = PH[T.p].weeks[T.w].n, now = t
     const inj = Array.isArray(s.inj) ? s.inj.length : (s.inj ? 1 : 0);
     const rh = Array.isArray(s.rdy) ? s.rdy.slice(-3) : [], rlow = rh.length >= 2 && rh.reduce((q, x) => q + (+x[1] || 0), 0) / rh.length <= 2.5, rlast = Array.isArray(s.rdy) && s.rdy.length ? +s.rdy[s.rdy.length - 1][1] : 0;
     let att = 0; if (wd < wt && ds != null && ds >= 5) att += 2; if (ds == null) att += 3; if (inj) att += 1; if (cur && wd === 0) att += 1; if (rlow) att += 2;
-    out.push({ id, name, pos: R.pos || s.pos || "", wd, wt, ds, last, prs: s.prs || 0, prw: s.prw || 0, sessions: s.sessions || 0, bw: bwv, top, topN, inj, att, rlow, rlast, s, R }) });
+    out.push({ id, name, pos: (R.pos || s.pos) === "Pitcher" ? "Pitcher" : (R.pos || s.pos) ? "Position" : "", wd, wt, ds, last, prs: s.prs || 0, prw: s.prw || 0, sessions: s.sessions || 0, bw: bwv, top, topN, inj, att, rlow, rlast, s, R }) });
   return out.filter(p => CPOS === "all" || p.pos === CPOS) }
 function coachHTML() { if (!COACH) return `<div class="body pad-top">${coachGate()}</div>`;
   const T = findToday(), wkN = PH[T.p].weeks[T.w].n, PL = cPlayers(), n = PL.length, todayISO = ymd(today0());
